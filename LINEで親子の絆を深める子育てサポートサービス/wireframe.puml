@@ -1,0 +1,88 @@
+@startuml chaico_wireframe
+!theme plain
+skinparam backgroundColor #F5F5DC
+skinparam rectangleBorderColor #696969
+skinparam rectangleFontColor #696969
+
+title chaico ウェブサイト ワイヤーフレーム（トップページ）
+
+rectangle "ヘッダー" as header {
+  rectangle "ロゴ\nchaico" as logo
+  rectangle "ナビゲーション\n・サービス概要\n・料金プラン\n・特定商取引法\n・お問い合わせ" as nav
+  logo -right-> nav
+}
+
+rectangle "ヒーローセクション" as hero {
+  rectangle "メインキャッチコピー\n「あなたの言葉が、こどもの宝物になる。」\n\nサブタイトル\n「こころでつながるLINE子育てサポート chaico」\n\n説明文\n\nCTAボタン「無料で始める」" as hero_content
+  rectangle "ヒーローイメージ\n（親子のイラスト）" as hero_image
+  hero_content -right-> hero_image
+}
+
+rectangle "コンセプトセクション" as concept {
+  rectangle "「怒るより、愛を伝えたい。」\n\nchaicoは、子どもを伸ばすだけでなく、\n親の心も癒し、親子の「きずな」を\n深めるコーチングサービスです。" as concept_text
+  rectangle "コンセプトイメージ" as concept_image
+  concept_text -right-> concept_image
+}
+
+rectangle "サービス内容セクション" as services {
+  rectangle "5つのサポート" as services_title
+  rectangle "① パーソナル\nアドバイス\n\n[アイコン]\n説明文" as service1
+  rectangle "② やさしい言葉\n配信\n\n[アイコン]\n説明文" as service2
+  rectangle "③ chaico日記\n\n[アイコン]\n説明文" as service3
+  rectangle "④ コーチと1on1\n\n[アイコン]\n説明文" as service4
+  rectangle "⑤ 愛ことば\nギフト\n\n[アイコン]\n説明文" as service5
+  
+  services_title -down-> service1
+  service1 -right-> service2
+  service2 -right-> service3
+  service3 -down-> service4
+  service4 -right-> service5
+}
+
+rectangle "3つの実感セクション" as feelings {
+  rectangle "chaicoが提供する3つの実感" as feelings_title
+  rectangle "子どもには\n「安心感」\n\n[イメージ]" as feeling1
+  rectangle "親には\n「余裕」\n\n[イメージ]" as feeling2
+  rectangle "家族には\n「愛の循環」\n\n[イメージ]" as feeling3
+  
+  feelings_title -down-> feeling1
+  feeling1 -right-> feeling2
+  feeling2 -right-> feeling3
+}
+
+rectangle "料金プランセクション" as pricing {
+  rectangle "料金プラン" as pricing_title
+  rectangle "フリープラン\n無料\n\n・LINE登録\n・月2通まで" as plan1
+  rectangle "ベーシック\n550円/月\n\n・自動応答チャット\n・毎週メッセージ\n・日記機能" as plan2
+  rectangle "個別相談\n50,000円/月\n\n・1on1サポート" as plan3
+  
+  pricing_title -down-> plan1
+  plan1 -right-> plan2
+  plan2 -right-> plan3
+}
+
+rectangle "メッセージセクション" as message {
+  rectangle "chaicoは、ただ子育てを\"楽にする\"だけでなく、\n「愛してるよ」「だいすきだよ」をもっと伝え合える\n家族を増やすことを目指します。\n\n小さな\"言葉\"と\"ふれあい\"が、親子の未来を変える。\nchaicoが、そのきっかけになれたら嬉しいです。" as message_text
+  rectangle "メッセージ背景イメージ" as message_image
+  message_text -right-> message_image
+}
+
+rectangle "お問い合わせセクション" as contact {
+  rectangle "今すぐ始める\n\nLINE登録ボタン\nお問い合わせフォーム" as contact_content
+}
+
+rectangle "フッター" as footer {
+  rectangle "株式会社chaico\n著作権表示\nリンク集" as footer_content
+}
+
+header -down-> hero
+hero -down-> concept
+concept -down-> services
+services -down-> feelings
+feelings -down-> pricing
+pricing -down-> message
+message -down-> contact
+contact -down-> footer
+
+@enduml
+
